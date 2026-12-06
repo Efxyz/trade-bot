@@ -237,6 +237,17 @@ Paper değerlendirme döneminde (8–12 hafta) asıl soru "bot kâr ediyor mu?" 
 
 ---
 
+## 🟣 Hyperliquid Fonlama Motoru (paper)
+
+[`agents/hl_carry.py`](agents/hl_carry.py) Hyperliquid'de BTC ve ETH için delta-nötr fonlama getirisi stratejisini **paper** olarak çalıştırır: spot LONG + perp SHORT, sermayenin %80'i pozisyonda, kalanı perp teminatı. Kazanç perp SHORT'un aldığı saatlik fonlamadan gelir; fiyat yönü sonucu etkilemez.
+
+- **Gerçek emir yok.** Yalnızca Hyperliquid'in herkese açık `/info` uç noktasından fiyat (`allMids`) ve fonlama (`fundingHistory`) okunur. API anahtarı gerekmez.
+- Dengeleme: ilk kurulumda, notional hedeften %10'dan fazla saptığında ya da perp teminat oranı %12'nin altına düştüğünde (fiyat yükselince spot satılıp teminata aktarılmış gibi). Komisyon: spot %0,07 + perp %0,045 + 2×%0,02 kayma.
+- Araştırma (Eyl 2024 – Ara 2026, 4 saatlik mumlar, maliyetler dahil): yıllık ~%7,9, 14 günlük pencerelerin %98'i pozitif. Aynı strateji Binance'te ~%4,0.
+- Telegram: `/hl` · Panel API: `/api/hl_carry` · Kayıtlar: `carry_state` (key=`hl_carry`) ve `hl_carry_equity` tabloları.
+- Ayarlar: `ENABLE_HL_CARRY` (varsayılan `true`), `HL_CARRY_CAPITAL_USDT` (1000), `HL_CARRY_NOTIONAL_FRAC` (0.8), `HL_CARRY_COINS` (`BTC,ETH`).
+- Basitleştirme: spot ve perp aynı fiyattan değerlenir (baz farkı yok sayılır). Gerçekte spot taraf köprülenmiş UBTC/UETH'dir; köprü ve akıllı kontrat riski taşır.
+
 ## 🗄️ Kayıtlar, Yedek ve Bakım
 Bütün kayıtlar Railway volume'undaki (`/app/data`) SQLite veritabanında tutulur: v3 dolumları (`carry_fills`), dengelemeler (`carry_rebalances`), saatlik kasa (`carry_equity`), motor durumu (`carry_state`) ve eski SMC işlemleri (`signals`).
 

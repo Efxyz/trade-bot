@@ -23,6 +23,7 @@ COMMANDS = [
     ("durum", "Kasa, kâr/zarar ve risk özeti"),
     ("pozisyonlar", "Açık v3 pozisyonları"),
     ("rapor", "Bugünün raporu (şu ana kadar)"),
+    ("hl", "Hyperliquid fonlama motoru (paper)"),
     ("yedek", "Kayıtların yedeğini şimdi gönder"),
     ("btc", "BTC piyasa durumu"),
     ("yardim", "Komut listesi"),

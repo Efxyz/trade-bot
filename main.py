@@ -1126,6 +1126,13 @@ class TradingBotOrchestrator:
         # v3 Çok Faktörlü Motor
         self.start_carry_loop()
 
+        # Hyperliquid fonlama motoru (PAPER: yalnızca okur, emir göndermez)
+        try:
+            from agents.hl_carry import start_loop as start_hl_carry
+            start_hl_carry()
+        except Exception as hl_err:
+            print(f"⚠️ [HL Carry] Başlatılamadı: {hl_err}")
+
         # Gece bakımı: eski tanı kayıtlarının temizliği + yedek (Telegram)
         try:
             from core.maintenance import start_scheduler
