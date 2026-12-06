@@ -61,6 +61,9 @@ class TelegramCommandAgent:
                 n.send_text_message(tg.positions_text())
             elif base_cmd in ("/rapor", "/gunsonu", "/daily", "/24s"):
                 n.send_text_message(tg.daily_report_message(final=False))
+            elif base_cmd in ("/hl", "/hyperliquid"):
+                from agents.hl_carry import status_text as hl_status_text
+                n.send_text_message(hl_status_text())
             elif base_cmd in ("/yedek", "/backup"):
                 from core import maintenance as mt
                 if mt.run_in_background("backup", n):

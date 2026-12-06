@@ -262,6 +262,23 @@ def api_carry_shadow():
         return jsonify({"error": str(e)}), 500
 
 
+@app.route("/api/hl_carry")
+def api_hl_carry():
+    """Hyperliquid fonlama motoru (paper) durumu (salt-okunur)."""
+    try:
+        import config as cfg
+        if not cfg.ENABLE_HL_CARRY:
+            return jsonify({"enabled": False})
+        from agents.hl_carry import get_engine
+        eng = get_engine()
+        snap = eng.snapshot()
+        snap["enabled"] = True
+        snap["equity_curve"] = [{"t": r["ts"], "v": round(r["equity"], 2)} for r in eng.store.recent_equity(24 * 120)]
+        return jsonify(snap)
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
 @app.route("/api/carry/shadow/run", methods=["POST"])
 @require_admin_pin
 def api_carry_shadow_run():

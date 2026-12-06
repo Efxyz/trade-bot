@@ -280,6 +280,20 @@ CARRY_STRATEGY_VERSION = "v3.1-multifactor"
 ENABLE_SHADOW_TRACKING = os.getenv("ENABLE_SHADOW_TRACKING", "true").lower() == "true"
 SHADOW_RUN_EVERY_H = float(os.getenv("SHADOW_RUN_EVERY_H", "6"))   # Karşılaştırma sıklığı (ayrıca her dengelemeden sonra)
 
+# Hyperliquid fonlama getirisi (delta-nötr BTC+ETH carry) — YALNIZCA PAPER, gerçek emir yok.
+# Araştırma (Eyl 2024 – Ara 2026, maliyetler dahil): sermayenin %80'iyle yıllık ~%7,9, 14 günlük pencerelerin %98'i pozitif.
+ENABLE_HL_CARRY = os.getenv("ENABLE_HL_CARRY", "true").lower() == "true"
+HL_API_URL = os.getenv("HL_API_URL", "https://api.hyperliquid.xyz")
+HL_CARRY_COINS = [c.strip().upper() for c in os.getenv("HL_CARRY_COINS", "BTC,ETH").split(",") if c.strip()]
+HL_CARRY_CAPITAL_USDT = float(os.getenv("HL_CARRY_CAPITAL_USDT", "1000"))
+HL_CARRY_NOTIONAL_FRAC = float(os.getenv("HL_CARRY_NOTIONAL_FRAC", "0.8"))   # kalan %20 perp teminatı (~4x SHORT)
+HL_CARRY_SPOT_FEE = 0.0007                # Hyperliquid spot taker (kademe 0)
+HL_CARRY_PERP_FEE = 0.00045               # Hyperliquid perp taker (kademe 0)
+HL_CARRY_SLIPPAGE = 0.0002
+HL_CARRY_REBALANCE_DRIFT = 0.10           # notional hedeften %10'dan fazla saparsa dengele
+HL_CARRY_MIN_MARGIN_RATIO = 0.12          # perp teminatı / notional bunun altına düşerse spot satıp teminata aktar
+HL_CARRY_LOOP_SECONDS = float(os.getenv("HL_CARRY_LOOP_SECONDS", "300"))
+
 # ========================================================
 # BAKIM: depolama, eski kayıt temizliği ve gece yedeği (core/maintenance.py)
 # ========================================================
